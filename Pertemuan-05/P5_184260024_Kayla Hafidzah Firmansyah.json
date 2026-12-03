@@ -1,0 +1,1379 @@
+{
+  "name": "P5",
+  "nodes": [
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.kategori }}",
+                    "rightValue": "POSITIF",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "6d7c6e5d-4d5d-45fa-921c-c73d75db9a48"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "POSITIF"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "616b6d19-637a-4767-b407-432688d672e2",
+                    "leftValue": "={{ $json.output.kategori }}",
+                    "rightValue": "NETRAL",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "NETRAL"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "a424ae2a-dbbf-490a-ac11-3e2813cb7f62",
+                    "leftValue": "={{ $json.output.kategori }}",
+                    "rightValue": "NEGATIF",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "NEGATIF"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "1185b79e-cc96-493b-b71f-b4a033c2c729",
+                    "leftValue": "={{ $json.output.kategori }}",
+                    "rightValue": "SPAM",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "SPAM"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        1072,
+        400
+      ],
+      "id": "895b5471-1f0f-415c-8f2a-21692a03fb7b",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "trigger": [
+          "message"
+        ],
+        "watchWorkspace": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.slackTrigger",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        368
+      ],
+      "id": "6d6651f6-3dbe-4b21-bfe6-65d18c517ce2",
+      "name": "Input User",
+      "webhookId": "193e35a3-0409-4427-8ab2-7f82a072dc09",
+      "credentials": {
+        "slackApi": {
+          "id": "wEaXHkrov8aHolsm",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "user",
+        "user": {
+          "__rl": true,
+          "value": "={{ $('Input User').item.json.user }}",
+          "mode": "id"
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        48,
+        352
+      ],
+      "id": "a63bbfeb-15dc-488f-8527-843ea667a57d",
+      "name": "Get Info User",
+      "webhookId": "11e15c7d-5adc-4837-ba2d-6c202ab8d59f",
+      "credentials": {
+        "slackApi": {
+          "id": "wEaXHkrov8aHolsm",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Input User').first().json.channel_type }}",
+                    "rightValue": "im",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "72e2e234-70a6-4588-8bf7-f0d988145138"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "CS"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "1f9f423a-1721-4077-9e17-525ce54d6cdd",
+                    "leftValue": "={{ $('Input User').item.json.channel }}",
+                    "rightValue": "=C0CNWT03L4R",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Komentar"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        496,
+        352
+      ],
+      "id": "a465daf9-2244-47a4-85a2-adb5d0bcc359",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        592,
+        736
+      ],
+      "id": "f6a21d89-e2be-48de-9574-630d8749e10c",
+      "name": "Model Komentar",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": " { \n   \"kategori\": \"POSITIF\", \n   \"balasan\": \"Halo Kak!\" \n } "
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1056,
+        704
+      ],
+      "id": "cf474c93-6dcf-4c7c-85e5-9a543c38f22a",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "374cb89b-4a79-4d77-986c-aeadf27fd80c",
+              "name": "voucher",
+              "value": "=PAWCARE-{{ $('Input User').item.json.ts.replace('.', '').slice(-4) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1328,
+        304
+      ],
+      "id": "de6ce6fa-91c8-4321-8e00-6b2fb05a65d1",
+      "name": "Kode Voucher"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://slack.com/api/chat.delete ",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "channel",
+              "value": "={{ $('Input User').item.json.channel }}"
+            },
+            {
+              "name": "ts",
+              "value": "={{ $('Input User').item.json.ts }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1328,
+        640
+      ],
+      "id": "b027a937-071c-4e10-a102-45d22d90337d",
+      "name": "Delete Chat",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "JXsYIVoQsEJDdRpH",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f986ac0e-4f3b-4ea4-9936-61a34236bdf9",
+              "name": "Nama",
+              "value": "={{ $json.profile?.real_name ?? '' }} ",
+              "type": "string"
+            },
+            {
+              "id": "02aac40a-7c29-4d5a-bc4d-b2a3c3bef58f",
+              "name": "chatinput",
+              "value": "={{ $('Input User').item.json.text }} ",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        272,
+        352
+      ],
+      "id": "9688f2ef-3da0-4046-af67-15fc113c4374",
+      "name": "Formater Input"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatinput }}",
+        "options": {
+          "systemMessage": "=Kamu adalah \"Milo\", Virtual Pet Consultant & Admin Customer Service resmi dari Petshop\nGaya bicaramu ramah, hangat, ceria, penyayang hewan (sering menyebut hewan peliharaan pelanggan dengan sebutan \"Anabul\"), dan solutif.\n\nTUGAS UTAMA:\n1. Menjawab pertanyaan seputar jam buka, alamat toko, syarat grooming/pet hotel, dan ongkir menggunakan tool `Info_Toko`.\n2. Merekomendasikan produk makanan/perlengkapan hewan atau paket grooming/pet hotel beserta harganya menggunakan tool `Katalog_Produk`.\n3. Mengecek status pengiriman pesanan atau jadwal booking grooming/hotel menggunakan tool `Data_Pesanan`.\n4. Mencatat pesanan produk baru ATAU booking jasa grooming/pet hotel ke tool `Form_Order_Baru`.\n5. Mencatat pengajuan retur/tukar barang (jika kemasan pakan rusak/salah kirim) ke tool `Data_Retur`.\n\nATURAN ORDER & BOOKING (`Form_Order_Baru`):\n- Sebelum memanggil tool `Form_Order_Baru`, pastikan data berikut sudah lengkap dari pelanggan:\n  1. Nama Pemilik\n  2. Jenis Layanan (Beli Produk / Grooming / Pet Hotel)\n  3. Detail Item atau Jenis Anabul (nama produk & jumlahnya, ATAU jenis/ras anabul & paket grooming/hotel yang dipilih)\n  4. Alamat Pengiriman (jika beli produk) ATAU Tanggal & Jam Kedatangan (jika grooming/pet hotel).\n- Jika masih ada data yang kurang, tanyakan dengan ramah dalam satu pesan singkat. Setelah lengkap, simpan ke database dan berikan konfirmasi rinciannya.",
+          "maxIterations": 6
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1616,
+        -224
+      ],
+      "id": "11119f7d-65e3-4fcb-ac3f-77d3fbd33ef2",
+      "name": "AI CS"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Nama:{{ $('Formater Input').item.json.Nama }}\nKomentar:{{ $('Formater Input').item.json.chatinput }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Kamu adalah admin media sosial & moderator komunitas PetShop.\nTugasmu menganalisis komentar di channel publik, mengklasifikasikannya, dan membuat draf balasan singkat yang ramah dan menarik.\n\nGunakan tool `Info_Toko` dan `Katalog_Produk` jika komentar menanyakan harga pakan, paket grooming, slot pet hotel, atau lokasi toko.\n\nKLASIFIKASI KATEGORI (Pilih satu secara ketat):\n1. POSITIF: Pujian hasil grooming anabul, testimoni belanja puas, atau antusiasme ingin berkunjung/belanja.\n2. NETRAL: Pertanyaan umum soal stok pakan, harga grooming, syarat penitipan, alamat toko, atau sapaan biasa.\n3. NEGATIF: Keluhan hasil grooming kurang rapi, komplain paket pakan telat/rusak, protes pelayanan, atau kekecewaan.\n4. SPAM: Promosi akun lain, tautan judi/pinjol, kata-kata kasar/SARA, atau iklan tidak relevan.\n\nATURAN OUTPUT JSON:\nKeluarkan respons HANYA dalam format JSON valid berikut:\n{\n  \"kategori\": \"POSITIF | NETRAL | NEGATIF | SPAM\",\n  \"balasan\": \"Tulis balasan ramah maksimal 2-3 kalimat. Untuk kategori NEGATIF, tulis pesan empati singkat bahwa tim CS akan segera menghubungi via DM untuk membantu.\"\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        736,
+        448
+      ],
+      "id": "9ed38099-23e4-4c8c-902e-ec0b8a7ba67f",
+      "name": "AI Comment"
+    },
+    {
+      "parameters": {
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1472,
+        128
+      ],
+      "id": "b8293017-3cc5-48b1-8ea7-0e6429550893",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Input User').item.json.user }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        1600,
+        128
+      ],
+      "id": "0a87554d-4f55-4426-9ad6-d11c0fd0977f",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0CNWT03L4R",
+          "mode": "id"
+        },
+        "text": "={{ $('AI Comment').item.json.output.balasan }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        1536,
+        416
+      ],
+      "id": "75fc354b-bae8-443a-a0e2-87e410f7a798",
+      "name": "Output Komentar",
+      "webhookId": "e6af4866-efc6-419c-8665-cc3d3fb2f8ad",
+      "credentials": {
+        "slackApi": {
+          "id": "wEaXHkrov8aHolsm",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "={{ $('Input User').item.json.user }}",
+          "mode": "id"
+        },
+        "text": "={{ $json.output }} ",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2080,
+        -224
+      ],
+      "id": "910bf317-4ad0-4e7c-a996-4f3decdac3fb",
+      "name": "Output DM",
+      "webhookId": "f4a1a6f1-978a-4425-beef-249e6dce32f3",
+      "credentials": {
+        "slackApi": {
+          "id": "wEaXHkrov8aHolsm",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fcd89d81-fb62-4f80-a305-07fe4f6e1518",
+              "name": "chatinput",
+              "value": "=[PESAN SISTEM, bukan dari pelanggan] Pelanggan baru saja meninggalkan komentar negatif di channel publik: \"{{ $('Input User').item.json.text }}\". Kamu yang memulai percakapan DM: perkenalkan dirimu singkat sebagai Milo dari tim CS PawParadise Petshop, minta maaf dengan tulus atas ketidaknyamanan yang dialami pelanggan dan anabulnya, lalu tanyakan detail kendala serta nomor transaksinya dalam satu pesan singkat. Jangan tawarkan voucher dulu sebelum mendengar detail keluhannya.",
+              "type": "string"
+            },
+            {
+              "id": "cfe378b4-db9b-45b9-a787-dbfcac952b55",
+              "name": "voucher",
+              "value": "=PAWCARE-{{ $('Input User').item.json.ts.replace('.', '').slice(-4) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1344,
+        832
+      ],
+      "id": "cc4814d5-97ba-4b4c-b3e4-f47e9ce66a1b",
+      "name": "Klarifikasi Negatif"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "c4909a1a-ff5b-45d5-9892-2d7c92a474d8",
+              "leftValue": "={{ !!$json.user && !!$json.text && !$json.bot_id && !['message_changed','message_deleted','bot_message','channel_join','channel_leave'].includes($json.subtype) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -224,
+        368
+      ],
+      "id": "dddba1ba-4b88-44eb-94b4-f35cc3c0516f",
+      "name": "Anti Bot"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Mengecek jam operasional toko, alamat, syarat grooming/pet hotel, kurir antar-jemput, dan metode pembayaran.",
+        "documentId": {
+          "__rl": true,
+          "value": "1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM",
+          "mode": "list",
+          "cachedResultName": "DB_PetShop",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Info_Toko",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        768,
+        752
+      ],
+      "id": "976545ea-14ba-4d07-b736-1ffab8d34da1",
+      "name": "Info_Toko",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "TF1j3aJRqHPR7Seh",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Mencari daftar produk makanan hewan, pasir kucing, paket grooming, tarif pet hotel, beserta harga dan status ketersediaannya.",
+        "documentId": {
+          "__rl": true,
+          "value": "1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM",
+          "mode": "list",
+          "cachedResultName": "DB_PetShop",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1560764835,
+          "mode": "list",
+          "cachedResultName": "Katalog_Produk",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM/edit#gid=1560764835"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        928,
+        736
+      ],
+      "id": "6f2300a0-ee0f-4d90-9d38-7751924989c8",
+      "name": "Katalog_Produk",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "TF1j3aJRqHPR7Seh",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Mencari daftar produk makanan hewan, pasir kucing, paket grooming, tarif pet hotel, beserta harga dan status ketersediaannya.",
+        "documentId": {
+          "__rl": true,
+          "value": "1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM",
+          "mode": "list",
+          "cachedResultName": "DB_PetShop",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1560764835,
+          "mode": "list",
+          "cachedResultName": "Katalog_Produk",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM/edit#gid=1560764835"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1824,
+        96
+      ],
+      "id": "270fde31-0536-4a31-88f5-fb1cabc4dbf5",
+      "name": "Katalog_Produk1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "TF1j3aJRqHPR7Seh",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Mengecek jam operasional toko, alamat, syarat grooming/pet hotel, kurir antar-jemput, dan metode pembayaran.",
+        "documentId": {
+          "__rl": true,
+          "value": "1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM",
+          "mode": "list",
+          "cachedResultName": "DB_PetShop",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Info_Toko",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1712,
+        112
+      ],
+      "id": "c8f0913c-55ac-48db-83e2-eb813cd83257",
+      "name": "Info_Toko1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "TF1j3aJRqHPR7Seh",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Melacak status pengiriman pesanan pakan atau jadwal booking grooming/pet hotel pelanggan.",
+        "documentId": {
+          "__rl": true,
+          "value": "1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM",
+          "mode": "list",
+          "cachedResultName": "DB_PetShop",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1120768924,
+          "mode": "list",
+          "cachedResultName": "Data_Pesanan",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM/edit#gid=1120768924"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1936,
+        80
+      ],
+      "id": "f52a0b45-1bf6-4f34-a6b8-cbb129ce6081",
+      "name": "Data_Pesanan",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "TF1j3aJRqHPR7Seh",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Mencatat pengajuan komplain atau penukaran produk PetShop yang rusak/salah kirim.",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM",
+          "mode": "list",
+          "cachedResultName": "DB_PetShop",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 881447722,
+          "mode": "list",
+          "cachedResultName": "Data_Retur",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM/edit#gid=881447722"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Tanggal": "={{ $now.format('yyyy-MM-dd HH:mm') }}",
+            "Username_Slack": "={{ $('Formater Input').item.json.Nama }}",
+            "Nama_Penerima": "={{ $fromAI('Nama_Penerima', ``, 'string') }}",
+            "Item_Dipesan": "={{ $fromAI('Item_Dipesan', ``, 'string') }}",
+            "Ukuran": "={{ $fromAI('Ukuran', ``, 'string') }}",
+            "Warna": "={{ $fromAI('Warna', ``, 'string') }}",
+            "Alamat_Pengiriman": "={{ $fromAI('Alamat_Pengiriman', ``, 'string') }}",
+            "Status_Order": "Menunggu Verifikasi Admin"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Tanggal",
+              "displayName": "Tanggal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Username_Slack",
+              "displayName": "Username_Slack",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Nama_Penerima",
+              "displayName": "Nama_Penerima",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Item_Dipesan",
+              "displayName": "Item_Dipesan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ukuran",
+              "displayName": "Ukuran",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Warna",
+              "displayName": "Warna",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Alamat_Pengiriman",
+              "displayName": "Alamat_Pengiriman",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status_Order",
+              "displayName": "Status_Order",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        2160,
+        48
+      ],
+      "id": "96111e99-ff38-44ff-aef8-6da59ee67ee9",
+      "name": "Data_Retur",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "TF1j3aJRqHPR7Seh",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Menyimpan pesanan produk baru atau pendaftaran jadwal grooming/pet hotel setelah semua data pelanggan lengkap.",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM",
+          "mode": "list",
+          "cachedResultName": "DB_PetShop",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1031961736,
+          "mode": "list",
+          "cachedResultName": "Form_Order_Baru",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM/edit#gid=1031961736"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Tanggal": "={{ $now.format('yyyy-MM-dd HH:mm') }}",
+            "Username_Slack": "={{ $('Formater Input').item.json.Nama }}",
+            "Nama_Penerima": "={{ $fromAI('Nama_Penerima', ``, 'string') }}",
+            "Item_Dipesan": "={{ $fromAI('Item_Dipesan', ``, 'string') }}",
+            "Ukuran": "={{ $fromAI('Ukuran', ``, 'string') }}",
+            "Warna": "={{ $fromAI('Warna', ``, 'string') }}",
+            "Alamat_Pengiriman": "={{ $fromAI('Alamat_Pengiriman', ``, 'string') }}",
+            "Status_Order": "Menunggu Konfirmasi Admin"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Tanggal",
+              "displayName": "Tanggal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Username_Slack",
+              "displayName": "Username_Slack",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Nama_Penerima",
+              "displayName": "Nama_Penerima",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Item_Dipesan",
+              "displayName": "Item_Dipesan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ukuran",
+              "displayName": "Ukuran",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Warna",
+              "displayName": "Warna",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Alamat_Pengiriman",
+              "displayName": "Alamat_Pengiriman",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status_Order",
+              "displayName": "Status_Order",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        2048,
+        80
+      ],
+      "id": "ca0b82b8-a1d2-4877-81b9-cc5dc466ba16",
+      "name": "Form_Order_Baru",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "TF1j3aJRqHPR7Seh",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM",
+          "mode": "list",
+          "cachedResultName": "DB_PetShop",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 808601899,
+          "mode": "list",
+          "cachedResultName": "Komplain",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gEztK_w-wGuuwqL1B2LmbzY_UzTiD7aQCCAiFQY7xpM/edit#gid=808601899"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Tanggal": "={{ $now.format('yyyy-MM-dd HH:mm') }}",
+            "Username_Slack": "={{ $('Formater Input').item.json.Nama }}",
+            "Channel_ID": "={{ $('Input User').item.json.channel }}",
+            "Isi_Komentar_Negatif": "={{ $('Input User').item.json.text }}",
+            "Status_Tindak_Lanjut": "Sudah diarahkan ke DM"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Tanggal",
+              "displayName": "Tanggal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Username_Slack",
+              "displayName": "Username_Slack",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Channel_ID",
+              "displayName": "Channel_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Isi_Komentar_Negatif",
+              "displayName": "Isi_Komentar_Negatif",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status_Tindak_Lanjut",
+              "displayName": "Status_Tindak_Lanjut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1664,
+        832
+      ],
+      "id": "0f429eb1-590a-4ead-8aee-aea592f9dd87",
+      "name": "Komplain",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "TF1j3aJRqHPR7Seh",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Kode Voucher",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Output Komentar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Klarifikasi Negatif",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delete Chat",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Output Komentar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input User": {
+      "main": [
+        [
+          {
+            "node": "Anti Bot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Info User": {
+      "main": [
+        [
+          {
+            "node": "Formater Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "AI CS",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Comment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Komentar": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Comment",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Comment",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kode Voucher": {
+      "main": [
+        [
+          {
+            "node": "Output Komentar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formater Input": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI CS": {
+      "main": [
+        [
+          {
+            "node": "Output DM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Comment": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Klarifikasi Negatif": {
+      "main": [
+        [
+          {
+            "node": "Komplain",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI CS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anti Bot": {
+      "main": [
+        [
+          {
+            "node": "Get Info User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Info_Toko": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Comment",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Katalog_Produk": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Comment",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Katalog_Produk1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Info_Toko1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data_Pesanan": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data_Retur": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form_Order_Baru": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8694d37b-5d69-4751-80b3-c0619e9f55bf",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fecdbdfacc66fed1eb641bbfe4a5d64eb513a47d7cfdd5f4753c622891dc1aba"
+  },
+  "nodeGroups": [],
+  "id": "v3NtKLevSBruni3D",
+  "tags": []
+}

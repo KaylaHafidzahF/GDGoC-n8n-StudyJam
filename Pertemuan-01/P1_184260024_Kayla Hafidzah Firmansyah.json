@@ -1,0 +1,101 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "P1-Test",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "735bea6a-6e42-47d3-90f0-4d8a5926599d",
+      "name": "Webhook",
+      "webhookId": "a7abc89d-6709-4e05-b46b-9ec49fa03164"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ec3bf09c-d7bc-4eab-bb19-b9cbac7537d3",
+              "name": "status",
+              "value": "success",
+              "type": "string"
+            },
+            {
+              "id": "157f202b-e94c-4cb2-96a4-0e719d343d41",
+              "name": "massage",
+              "value": "=Terima kasih {{ $json.body.Nama }}! Pesan kamu: “{{ $json.body.Pesan }}” telah berhasil diterima.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "7f64e30c-b567-4659-8337-e962301ee246",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "0619f912-722e-4fba-9843-a42b41d21cdd",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "944261c4-5570-4a04-8bcc-7e91bfb5e309",
+  "meta": {
+    "instanceId": "fecdbdfacc66fed1eb641bbfe4a5d64eb513a47d7cfdd5f4753c622891dc1aba"
+  },
+  "nodeGroups": [],
+  "id": "B0I3P2QIpMMsm8LD",
+  "tags": []
+}
